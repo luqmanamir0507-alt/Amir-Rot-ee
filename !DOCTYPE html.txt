@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ROT-EE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #111008;
+      --gold: #c8891a;
+      --gold-light: #e8a820;
+      --card: #f5ead8;
+      --text-dark: #1a1208;
+      --text-muted: #6b5a3e;
+      --warm: #ecdfc6;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); font-family:'Nunito',sans-serif; color:#fff; min-height:100vh; }
+
+```
+/* HEADER */
+.header {
+  background: linear-gradient(170deg,#2e1f06 0%,#1a1005 55%,#0d0b04 100%);
+  padding: 52px 24px 38px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(200,137,26,.04) 18px,rgba(200,137,26,.04) 19px);
+}
+.brand {
+  font-family:'Playfair Display',serif;
+  font-size: clamp(50px,14vw,76px);
+  font-weight:900;
+  color:var(--gold-light);
+  letter-spacing:8px;
+  line-height:1;
+  position:relative;
+}
+.tagline {
+  font-size:11px; font-weight:700; letter-spacing:4px;
+  color:rgba(200,137,26,.55); text-transform:uppercase; margin-top:10px;
+  position:relative;
+}
+
+/* DIVIDER */
+.menu-divider {
+  display:flex; align-items:center; gap:14px;
+  padding:26px 20px 14px; color:var(--gold);
+}
+.menu-divider::before,.menu-divider::after {
+  content:''; flex:1; height:1px;
+}
+.menu-divider::before { background:linear-gradient(to right,transparent,var(--gold)); }
+.menu-divider::after  { background:linear-gradient(to left, transparent,var(--gold)); }
+.menu-divider span { font-size:11px; font-weight:800; letter-spacing:4px; text-transform:uppercase; }
+
+/* MENU */
+.menu-list { padding:0 14px; display:flex; flex-direction:column; gap:12px; }
+
+.menu-item {
+  background:var(--card); border-radius:16px; padding:14px 14px 14px 14px;
+  display:flex; align-items:center; gap:14px;
+  border:2px solid transparent;
+  transition:border-color .2s, box-shadow .2s;
+}
+.menu-item.active { border-color:var(--gold); box-shadow:0 4px 18px rgba(200,137,26,.18); }
+
+.item-icon {
+  width:84px; height:84px; border-radius:14px;
+  background:var(--warm);
+  display:flex; align-items:center; justify-content:center;
+  font-size:40px; flex-shrink:0;
+}
+
+.item-body { flex:1; min-width:0; }
+.item-name  { font-size:17px; font-weight:800; color:var(--text-dark); line-height:1.2; }
+.item-desc  { font-size:12px; color:var(--text-muted); margin-top:3px; font-weight:600; line-height:1.35; }
+.item-price { font-size:15px; font-weight:800; color:var(--gold); margin-top:8px; }
+
+.qty-wrap { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.qty-btn {
+  width:32px; height:32px; border-radius:50%;
+  border:2px solid var(--gold); background:transparent;
+  color:var(--gold); font-size:20px; font-weight:700;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  line-height:1; transition:background .15s, color .15s;
+}
+.qty-btn:hover { background:var(--gold); color:#fff; }
+.qty-num { font-size:18px; font-weight:900; color:var(--text-dark); min-width:20px; text-align:center; }
+
+/* ORDER BOX */
+.order-wrap { margin:20px 14px 0; }
+.order-box {
+  background:#1e1508; border-radius:18px 18px 0 0;
+  padding:22px 20px 14px;
+}
+.order-title {
+  font-size:18px; font-weight:900; color:var(--gold-light);
+  display:flex; align-items:center; gap:8px; margin-bottom:14px;
+}
+.order-row {
+  display:flex; justify-content:space-between;
+  font-size:15px; font-weight:700; color:rgba(255,255,255,.85);
+  padding:8px 0; border-bottom:1px solid rgba(200,137,26,.15);
+}
+.order-row:last-of-type { border-bottom:none; }
+.order-total {
+  display:flex; justify-content:space-between;
+  font-size:18px; font-weight:900; color:var(--gold-light);
+  padding:14px 0 2px; border-top:1px solid rgba(200,137,26,.3); margin-top:6px;
+  letter-spacing:1px;
+}
+.empty-note { font-size:13px; color:rgba(255,255,255,.3); text-align:center; padding:6px 0 12px; font-weight:600; }
+
+/* FORM */
+.form-box {
+  background:#fff; border-radius:0 0 18px 18px;
+  padding:22px 20px 24px; margin:0 14px;
+}
+.form-title { font-size:18px; font-weight:900; color:var(--text-dark); display:flex; align-items:center; gap:8px; margin-bottom:18px; }
+.form-group { margin-bottom:14px; }
+.form-label { font-size:10px; font-weight:900; letter-spacing:2.5px; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px; display:block; }
+.form-input {
+  width:100%; padding:13px 16px; border-radius:12px;
+  border:none; background:#f5ead8;
+  font-family:'Nunito',sans-serif; font-size:14px; font-weight:600;
+  color:var(--text-dark); outline:none; transition:box-shadow .2s;
+}
+.form-input::placeholder { color:#b8a88a; }
+.form-input:focus { box-shadow:0 0 0 2px var(--gold); }
+textarea.form-input { resize:none; height:80px; }
+
+/* WA BUTTON */
+.wa-btn {
+  width:100%; padding:17px; border-radius:14px; border:none;
+  background:#25d366; color:#fff;
+  font-family:'Nunito',sans-serif; font-size:16px; font-weight:900;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
+  margin-top:8px; box-shadow:0 6px 20px rgba(37,211,102,.3);
+  transition:transform .15s, box-shadow .15s;
+}
+.wa-btn:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,211,102,.4); }
+.wa-btn svg { width:22px; height:22px; fill:#fff; flex-shrink:0; }
+
+/* FOOTER */
+footer {
+  text-align:center; padding:22px 20px 36px;
+  font-size:12px; color:rgba(200,137,26,.5); font-weight:700; letter-spacing:1px;
+}
+footer span { color:var(--gold); }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:30px; left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#222; color:#fff; padding:12px 24px; border-radius:50px;
+  font-size:13px; font-weight:700; z-index:999;
+  transition:transform .3s; white-space:nowrap;
+  box-shadow:0 6px 20px rgba(0,0,0,.5);
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+```
+
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">ROT-EE</div>
+    <div class="tagline">The Best Toast in the Hostel</div>
+  </div>
+
+  <div class="menu-divider"><span>Menu</span></div>
+
+  <div class="menu-list" id="menuList"></div>
+
+  <!-- ORDER SUMMARY -->
+
+  <div class="order-wrap">
+    <div class="order-box">
+      <div class="order-title">🧾 Pesanan Anda</div>
+      <div id="orderRows"><div class="empty-note">Belum ada pesanan...</div></div>
+      <div class="order-total" id="totalRow" style="display:none">
+        <span>JUMLAH</span><span id="totalAmt">RM 0.00</span>
+      </div>
+    </div>
+
+```
+<!-- FORM -->
+<div class="form-box">
+  <div class="form-title">📋 Maklumat Pesanan</div>
+
+  <div class="form-group">
+    <label class="form-label">Nama</label>
+    <input class="form-input" id="custName" type="text" placeholder="Nama anda..."/>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Nombor Bilik / Lokasi</label>
+    <input class="form-input" id="custRoom" type="text" placeholder="cth: Bilik 203, Blok A"/>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Nota Tambahan (Optional)</label>
+    <textarea class="form-input" id="custNote" placeholder="cth: jangan letak terlalu manis..."></textarea>
+  </div>
+
+  <button class="wa-btn" onclick="sendOrder()">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Order via WhatsApp
+  </button>
+</div>
+```
+
+  </div>
+
+  <footer>📞 <span>013-5321014</span> &nbsp;|&nbsp; ROT-EE © 2025</footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WA = '60135321014';
+    const menu = [
+      { id:1, name:'Planta Gula',   desc:'Toast with butter and sugar',    price:1.40, emoji:'🧈' },
+      { id:2, name:'Sekaya',        desc:'Toast with sekaya flavor',        price:1.60, emoji:'🍯' },
+      { id:3, name:'Peanut Butter', desc:'Toast with creamy peanut butter', price:1.80, emoji:'🥜' },
+      { id:4, name:'Chocolate',     desc:'Toast with best chocolate ever',  price:1.90, emoji:'🍫' },
+    ];
+    const qty = {};
+    menu.forEach(m => qty[m.id] = 0);
+
+    function renderMenu() {
+      const list = document.getElementById('menuList');
+      list.innerHTML = '';
+      menu.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'menu-item' + (qty[item.id] > 0 ? ' active' : '');
+        el.id = `item-${item.id}`;
+        el.innerHTML = `
+          <div class="item-icon">${item.emoji}</div>
+          <div class="item-body">
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-price">RM ${item.price.toFixed(2)}</div>
+          </div>
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="change(${item.id},-1)">−</button>
+            <span class="qty-num" id="q${item.id}">${qty[item.id]}</span>
+            <button class="qty-btn" onclick="change(${item.id},1)">+</button>
+          </div>`;
+        list.appendChild(el);
+      });
+    }
+
+    function change(id, d) {
+      qty[id] = Math.max(0, qty[id] + d);
+      document.getElementById(`q${id}`).textContent = qty[id];
+      document.getElementById(`item-${id}`).classList.toggle('active', qty[id] > 0);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const rows = document.getElementById('orderRows');
+      const totalRow = document.getElementById('totalRow');
+      const ordered = menu.filter(m => qty[m.id] > 0);
+      if (!ordered.length) {
+        rows.innerHTML = '<div class="empty-note">Belum ada pesanan...</div>';
+        totalRow.style.display = 'none'; return;
+      }
+      let total = 0;
+      rows.innerHTML = '';
+      ordered.forEach(item => {
+        const sub = qty[item.id] * item.price; total += sub;
+        const row = document.createElement('div');
+        row.className = 'order-row';
+        row.innerHTML = `<span>${item.name} × ${qty[item.id]}</span><span>RM ${sub.toFixed(2)}</span>`;
+        rows.appendChild(row);
+      });
+      totalRow.style.display = 'flex';
+      document.getElementById('totalAmt').textContent = `RM ${total.toFixed(2)}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function sendOrder() {
+      const ordered = menu.filter(m => qty[m.id] > 0);
+      if (!ordered.length) { showToast('⚠️ Pilih sekurang-kurangnya 1 item!'); return; }
+      const name = document.getElementById('custName').value.trim();
+      const room = document.getElementById('custRoom').value.trim();
+      const note = document.getElementById('custNote').value.trim();
+      if (!name) { showToast('⚠️ Sila masukkan nama anda!'); document.getElementById('custName').focus(); return; }
+      if (!room) { showToast('⚠️ Sila masukkan nombor bilik / lokasi!'); document.getElementById('custRoom').focus(); return; }
+
+      let total = 0;
+      let msg = `🍞 *PESANAN ROT-EE*\n━━━━━━━━━━━━━━━━\n`;
+      msg += `👤 *Nama:* ${name}\n📍 *Lokasi:* ${room}\n━━━━━━━━━━━━━━━━\n`;
+      ordered.forEach(item => {
+        const sub = qty[item.id] * item.price; total += sub;
+        msg += `• ${item.name} × ${qty[item.id]} = RM ${sub.toFixed(2)}\n`;
+      });
+      msg += `━━━━━━━━━━━━━━━━\n💰 *JUMLAH: RM ${total.toFixed(2)}*`;
+      if (note) msg += `\n\n📝 *Nota:* ${note}`;
+      msg += `\n\nTerima kasih! 😊`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    renderMenu();
+  </script>
+
+</body>
+</html>
